@@ -102,6 +102,7 @@ Rules DockTail enforces (avoid generating invalid labels):
 - Run `docker compose config -q` (or `docker compose -f <file> config -q`) to confirm the file is still valid. If it fails, fix or revert your edit.
 - Show the diff (`git diff` if in a git repo, otherwise a summary of added lines).
 - Print the URL each service will get: `https://<name>.<tailnet>.ts.net` (use the tailnet name from `tailscale status --json | jq -r .MagicDNSSuffix` if available, otherwise write `<tailnet>.ts.net`).
+- After applying, verify the HTTPS preview with `curl -sS -o /dev/null -D - --max-time 20 https://<name>.<tailnet>.ts.net` (completes the TLS handshake and prints response headers).
 - Offer the apply command: `docker compose up -d <services>`. Run it only if the user says yes.
 
 ### 7. Tell the human what is still on their side
